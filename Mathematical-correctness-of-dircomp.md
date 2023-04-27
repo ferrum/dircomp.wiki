@@ -1,6 +1,7 @@
 Mathematical correctness of dircomp.
 References dircomp `1.0.3`
 
+**Warning** This proof does not invalidate the "AS IS" nature of this program, without any warranty whatsoever.
 ## Definitions
 Two directories are considered to be equivalent if and only if these conditions apply:
 1. They have the same number of files and folders;
