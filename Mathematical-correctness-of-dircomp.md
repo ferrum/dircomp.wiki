@@ -1,5 +1,5 @@
 Mathematical correctness of dircomp.
-References dircomp `1.0.3` to `1.0.5`
+References dircomp `1.0.3` to `1.0.6`
 
 **Warning** This proof does not invalidate the "AS IS" nature of this program, without any warranty whatsoever.
 ## Definitions
