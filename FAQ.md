@@ -1,5 +1,3 @@
-# "Frequently Asked" Questions
-
 ## Standard file comparison VS hash file comparison
 When checking whether two files are equal or not, by default dircomp compares their content (in bytes). By enabling option `-d` dircomp compares the SHA-1 hash of the files.
 
