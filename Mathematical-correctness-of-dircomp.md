@@ -32,7 +32,7 @@ When the second directory is scanned through (in the `while ((element = readdir(
 Because if it does, it's guaranteed that its content is the same, since it's already been analyzed when the first directory was scanned through.
 
 ### Point 3 
-As explained in (**1**), it is checked if each element (including folders) with the same name exists in the other directory. If it does not, `is_directory_equal` will be set to `false`.
+As explained in "Point 1", it is checked if each element (including folders) with the same name exists in the other directory. If it does not, `is_directory_equal` will be set to `false`.
 
 ### Point 4
 While looping over the elements of the first directory, if a folder is found and if one with the same name exists in the second directory, `analyze_directories()` will be called again on said folders, generating a recursion. It is guaranteed that the recursion will terminate because it will eventually be reached a leaf of the File System (no subfolders). The result of this recursive call will be put in `and` with the current value of `is_directory_equal` and its result assigned to `is_directory_equal`. This is done because if two subdirectories are not equivalent, then the root directories will not be equal (hence, `false and anything = false`), but if said subdirectories are equivalent, then the overall result depends on the current result of `is_directory_equal` (and potentially of the parent recursive calls) (hence, `true and anything = [depends on the 'anything']`).
