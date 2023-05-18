@@ -17,7 +17,7 @@ if <ol>
 ## Proof
 The main function responsable for telling if two directories are the same is `analyze_directories()`. We will prove its correctness in order to prove the correctness of the whole program.
 ### Point 1
-It is straightforward to note that in every loop over both the directories (`while ((element = readdir(directory1)) != NULL)` and `while ((element = readdir(directory2)) != NULL)`)  it is checked if an element (which can be a file or a folder) with the same name exists in the other directory. In particular, through the function `access()` for files and `stat()` for folders. Hence, knowing that cannot coexist two elements with the same name in the same directory, if one directory has one or more files than the other, it will be catched and the variable `is_directory_equal` will be set to `false`. Since nowhere else is `is_directory_equal` set to true except in its definition, we can safely state that if a difference of this kind exists, the program will correctly identify it.
+It is straightforward to note that in every loop over both the directories (`while ((element = readdir(directory1)) != NULL)` and `while ((element = readdir(directory2)) != NULL)`)  it is checked if an element (which can be a file or a folder) with the same name exists in the other directory. In particular, through the function `access()` for files and `stat()` for folders. Hence, knowing that cannot coexist two elements with the same name in the same directory, if one directory has one or more files than the other, it will be catched and the variable `is_directory_equal` will be set to `false`.
 
 ### Point 2 
 When the first directory is scanned through (in the `while ((element = readdir(directory1)) != NULL)`), the following actions will be performed for each file:
@@ -39,4 +39,7 @@ While looping over the elements of the first directory, if a folder is found and
 
 ### Conclusion
 
-Since nowhere else is the `is_directory_equal` variable set to true except in its definition, if it will be ever set to false in one of these four cases, then the directories will not be equivalent since this is the variable that the function returns. Instead, if the flow of execution never hits these points, `is_directory_equal` will keep being true, which will be the value returned to the calling function.
+We've seen that if one of these four cases fails, the variable `is_directory_equal` gets set to `false`.
+Since nowhere else `is_directory_equal` gets set to `true` except in its definition, if it gets set to `false`, it is guaranteed that the directories will be considered to be not equivalent since this is the value which will be returned from the function.
+
+Instead, if the flow of execution never hits these points (hence, all the cases are true), `is_directory_equal` will keep being `true`, which will tell the calling function that the directories are equivalent.
