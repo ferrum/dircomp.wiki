@@ -1,1 +1,0 @@
-Copyleft, epoch 0 - ∞
