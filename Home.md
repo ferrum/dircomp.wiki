@@ -1,1 +1,1 @@
-Welcome to the dircomp wiki!
+Dircomp wiki. Have a look at the "Pages" section.
